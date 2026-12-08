@@ -30,6 +30,7 @@ h2{font-size:clamp(24px,3vw,34px);margin:0 0 14px;line-height:1.1}
 .tops li{background:#fff;border:2px solid var(--y);border-radius:999px;padding:7px 14px;font-weight:700}
 .menuimgs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:14px}
 .menuimgs a{display:block;border-radius:14px;overflow:hidden;border:2px solid var(--g);background:#fff}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}.gal a{display:block;border-radius:14px;overflow:hidden;border:2px solid var(--g);background:#fff}.gal img{aspect-ratio:3/4;object-fit:cover;width:100%}.bph{max-width:520px;margin-top:14px;border-radius:16px;overflow:hidden;border:2px solid var(--g)}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
 .card{background:var(--card);border-radius:16px;border:2px solid #dbe9c8;border-top:6px solid var(--y);padding:16px}
 .card h3{margin:0 0 6px;font-size:19px}.card p{margin:4px 0}

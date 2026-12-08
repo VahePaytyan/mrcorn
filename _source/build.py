@@ -128,7 +128,7 @@ def org_ld():
 def rest_ld(b, lang):
     d = {"@type": "FastFoodRestaurant", "@id": f"{url(lang, 'branches/' + b['slug'] + '.html')}#place", "name": f"{T['brand'][lang]} — {b['name'][lang]}",
          "parentOrganization": {"@id": f"{BASE}/#org"}, "url": url(lang, 'branches/' + b['slug'] + '.html'), "telephone": PHONE,
-         "image": [f"{BASE}/assets/menu-1.jpg", f"{BASE}/assets/menu-2.jpg"], "logo": f"{BASE}/assets/logo.png",
+         "image": [f"{BASE}/assets/photos/{x[0]}" for x in BRPHOTOS.get(b['slug'], [])] + [f"{BASE}/assets/photos/{f}" for f, _ in PHOTOS[:3]] + [f"{BASE}/assets/menu-1.jpg", f"{BASE}/assets/menu-2.jpg"], "logo": f"{BASE}/assets/logo.png",
          "servesCuisine": "Sweet corn", "priceRange": "500–2000 AMD", "currenciesAccepted": "AMD", "hasMenu": {"@id": f"{BASE}/#menu-{lang}"},
          "address": {"@type": "PostalAddress", "streetAddress": b['street'][lang], "addressLocality": b['city'], "postalCode": b['zip'], "addressCountry": "AM"},
          "hasMap": gmap(b['q'])}
@@ -169,6 +169,7 @@ h2{font-size:clamp(24px,3vw,34px);margin:0 0 14px;line-height:1.1}
 .tops li{background:#fff;border:2px solid var(--y);border-radius:999px;padding:7px 14px;font-weight:700}
 .menuimgs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:14px}
 .menuimgs a{display:block;border-radius:14px;overflow:hidden;border:2px solid var(--g);background:#fff}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}.gal a{display:block;border-radius:14px;overflow:hidden;border:2px solid var(--g);background:#fff}.gal img{aspect-ratio:3/4;object-fit:cover;width:100%}.bph{max-width:520px;margin-top:14px;border-radius:16px;overflow:hidden;border:2px solid var(--g)}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
 .card{background:var(--card);border-radius:16px;border:2px solid #dbe9c8;border-top:6px solid var(--y);padding:16px}
 .card h3{margin:0 0 6px;font-size:19px}.card p{margin:4px 0}
@@ -200,7 +201,7 @@ def head(lang, title, desc, path, depth, ld):
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:url" content="{url(lang, path)}">
-<meta property="og:image" content="{BASE}/assets/menu-2.jpg">
+<meta property="og:image" content="{BASE}/assets/photos/dsc07484.jpg">
 <meta property="og:locale" content="{LOCALE[lang]}">
 <meta name="theme-color" content="#1f8f3a">
 <link rel="icon" href="{r}assets/logo.png" type="image/png">
@@ -240,12 +241,32 @@ def write(path, content):
     p = os.path.join(OUT, path); os.makedirs(os.path.dirname(p), exist_ok=True)
     open(p, 'w', encoding='utf-8').write(content)
 
+
+PHOTOS = [
+ ('dsc07438.jpg', {'hy':'Միստր Կոռն եգիպտացորեն բաժակով՝ չիլի պղպեղով','en':'Mr. Corn sweet corn in a branded cup with chili pepper','ru':'Кукуруза Мистер Корн в фирменном стаканчике с перцем чили'}),
+ ('dsc07484.jpg', {'hy':'Երկու բաժակ Միստր Կոռն եգիպտացորեն հավելումներով','en':'Two Mr. Corn cups of sweet corn with toppings','ru':'Два стаканчика кукурузы Мистер Корн с добавками'}),
+ ('dsc07460.jpg', {'hy':'Եգիպտացորեն բաժակով՝ ֆիրմային սոուսով','en':'Corn cup topped with the signature sauce','ru':'Кукуруза в стаканчике с фирменным соусом'}),
+ ('dsc07424.jpg', {'hy':'Եփած եգիպտացորենի կոճակներ Միստր Կոռն թղթի վրա','en':'Boiled corn on the cob on Mr. Corn paper','ru':'Варёные початки кукурузы на фирменной бумаге Мистер Корн'}),
+ ('dsc07396.jpg', {'hy':'Եգիպտացորենի կոճակ Միստր Կոռն փաթեթավորմամբ','en':'Corn on the cob in Mr. Corn wrapping','ru':'Початок кукурузы в фирменной упаковке Мистер Корн'}),
+ ('dsc07412.jpg', {'hy':'Եգիպտացորենի կոճակ Միստր Կոռն կրպակի մոտ','en':'Corn on the cob at a Mr. Corn kiosk','ru':'Початок кукурузы у киоска Мистер Корн'}),
+ ('dsc07480.jpg', {'hy':'Միստր Կոռն աշխատակից՝ եգիպտացորենի բաժակներով','en':'Mr. Corn staff member holding corn cups','ru':'Сотрудница Мистер Корн со стаканчиками кукурузы'}),
+ ('dsc07452.jpg', {'hy':'Եգիպտացորենի հատիկներ՝ չիլի պղպեղով, մոտիկից','en':'Close-up of corn kernels with chili pepper','ru':'Зёрна кукурузы с перцем чили крупным планом'}),
+]
+BRPHOTOS = {'mashtots-22': [('mashtots-22-kiosk.jpg', {'hy':'Միստր Կոռն կրպակը Մեսրոպ Մաշտոցի պողոտա 22-ում','en':'Mr. Corn kiosk at 22 Mesrop Mashtots Avenue','ru':'Киоск Мистер Корн на проспекте Месропа Маштоца, 22'}, 1080, 1350)]}
+PH_T = {'hy':'Իրական լուսանկարներ','en':'Real photos','ru':'Настоящие фото'}
+PH_BT = {'hy':'Մասնաճյուղի լուսանկար','en':'Branch photo','ru':'Фото филиала'}
+
+def gallery(lang, r):
+    items = ''.join(f'<a href="{r}assets/photos/{f}"><img src="{r}assets/photos/{f}" width="900" height="1200" loading="lazy" alt="{e(a[lang])}"></a>' for f, a in PHOTOS)
+    return f'<section class="band" id="photos"><h2>{PH_T[lang]}</h2><div class="gal">{items}</div></section>'
+
 def build():
     if os.path.exists(OUT): shutil.rmtree(OUT)
     os.makedirs(os.path.join(OUT, 'assets'))
     for f in ['logo.png', 'menu-1.jpg', 'menu-2.jpg']:
         shutil.copyfile(os.path.join(os.path.dirname(OUT), f), os.path.join(OUT, 'assets', f))
     open(os.path.join(OUT, 'assets', 'site.css'), 'w').write(CSS)
+    shutil.copytree(os.path.join(os.path.dirname(OUT), 'photos'), os.path.join(OUT, 'assets', 'photos'))
     urls = []
     for lang in LANGS:
         depth = 0 if lang == 'hy' else 1; r = rel_root(depth)
@@ -255,6 +276,7 @@ def build():
 <main><section class="hero"><div class="logo"><img src="{r}assets/logo.png" width="737" height="533" alt="{e(T['brand'][lang])} — Mr. Corn logo" fetchpriority="high"></div>
 <div><h1>{T['brand'][lang]}</h1><p class="lead" style="font-size:22px;font-weight:800">{T['tagline'][lang]}</p><p>{T['about'][lang]}</p>
 <div class="cta"><a class="btn" href="#menu">{T['menu'][lang]}</a><a class="btn alt" href="#branches">{T['branches'][lang]}</a><a class="btn alt" href="tel:{PHONE_TEL}">{PHONE}</a></div></div></section>
+{gallery(lang, r)}
 {menu_block(lang, r)}
 <section class="band" id="branches"><h2>{T['branches'][lang]}</h2><div class="grid">{cards}</div></section></main>""" + footer(lang, r)
         write(f"{PREFIX[lang]}index.html", page); urls.append('')
@@ -273,6 +295,7 @@ def build():
 <div class="card"><h3>{T['hours'][lang]}</h3><p>{e(b['hours'][lang])}</p>{season}</div>
 <div class="card"><h3>{T['phone'][lang]}</h3><p><a href="tel:{PHONE_TEL}">{PHONE}</a></p></div></div>
 <div class="cta" style="margin-top:14px"><a class="btn" href="{gmap(b['q'])}">{T['route'][lang]}</a>{yl}</div>
+{''.join(f'<h3 style="margin-top:18px">{PH_BT[lang]}</h3><div class="bph"><img src="{r2}assets/photos/{f}" width="{w}" height="{h}" loading="lazy" alt="{e(a[lang])}"></div>' for f, a, w, h in BRPHOTOS.get(b['slug'], []))}
 <iframe class="map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="{gembed(b['q'])}" title="{e(b['name'][lang])} map"></iframe>
 </section>{menu_block(lang, r2)}</main>""" + footer(lang, r2)
             write(f"{PREFIX[lang]}{path}", page)
