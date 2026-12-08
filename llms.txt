@@ -1,0 +1,15 @@
+# Միստր Կոռն (Mr. Corn)
+
+> Sweet corn kiosk chain in Yerevan, Armenia, founded 2018. Corn in cups: small 250 ml / 197 g net (without cup) 1000 AMD; medium 350 ml / 297 g 1500 AMD; large 500 ml / 397 g 2000 AMD; corn on the cob 500 AMD. 8 free toppings: salt, lime juice, butter, cheese, signature sauce, chips, chili pepper, black pepper. Phone +374 93 196040.
+
+## Locations
+- [Tumanyan 29](https://vahepaytyan.github.io/mrcorn/en/branches/tumanyan-29.html): 29 Tumanyan St, Yerevan 0002; Daily 09:00–24:00
+- [Mashtots 22](https://vahepaytyan.github.io/mrcorn/en/branches/mashtots-22.html): 22 Mashtots Ave, Yerevan 0022; Daily 09:00–24:00
+- [Eraz Park](https://vahepaytyan.github.io/mrcorn/en/branches/eraz-park.html): 1/9 Tbilisyan Hwy, Eraz Park, Yerevan 0052; Daily 16:00–23:00
+- [Victory Park](https://vahepaytyan.github.io/mrcorn/en/branches/victory-park.html): 2 Azatutyan Ave, Victory Park, Yerevan 0010; May–Oct 16:00–23:00, other months 12:00–21:00 (seasonal: April–December)
+- [Myler Mountain Resort](https://vahepaytyan.github.io/mrcorn/en/branches/myler.html): Myler Mountain Resort, Yeghipatrush 0311; 09:00–18:00 (seasonal: December 12 – March)
+
+## Languages
+- [Հայերեն](https://vahepaytyan.github.io/mrcorn/)
+- [English](https://vahepaytyan.github.io/mrcorn/en/)
+- [Русский](https://vahepaytyan.github.io/mrcorn/ru/)
